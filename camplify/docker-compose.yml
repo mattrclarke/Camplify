@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: camplify
+      POSTGRES_PASSWORD: camplify
+      POSTGRES_DB: camplify_development
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    command: ./bin/rails server -b 0.0.0.0 -p 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://camplify:camplify@db:5432/camplify_development
+      RAILS_ENV: development
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-development_secret_key_base_that_is_at_least_128_bytes_long_for_rails_to_accept_it}
+
+volumes:
+  postgres_data:
