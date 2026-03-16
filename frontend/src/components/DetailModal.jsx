@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createBooking } from '../api'
+import Messages from './Messages'
 
 function CloseButton({ onClick }) {
   return (
@@ -163,6 +164,10 @@ export default function DetailModal({ listing, token, currentUser, onClose, onLo
             </div>
           ) : (
             <BookingForm listing={listing} token={token} onClose={onClose} />
+          )}
+
+          {token && currentUser && (
+            <Messages token={token} listingId={listing.id} currentUser={currentUser} />
           )}
         </div>
       </div>

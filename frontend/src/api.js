@@ -81,3 +81,25 @@ export async function rejectBooking(token, bookingId) {
   if (!res.ok) throw new Error('Failed to reject booking')
   return res.json()
 }
+
+export async function getMessages(token, listingId) {
+  const res = await fetch(`${API}/listings/${listingId}/messages`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (!res.ok) throw new Error('Failed to fetch messages')
+  return res.json()
+}
+
+export async function sendMessage(token, listingId, content) {
+  const res = await fetch(`${API}/listings/${listingId}/messages`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ content }),
+  })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.errors?.join(', ') || 'Failed to send message')
+  return data
+}
